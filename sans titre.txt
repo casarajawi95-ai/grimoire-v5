@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #000; color: white; text-align: center; font-family: sans-serif; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; overflow: hidden; }
+        .orb { width: 130px; height: 130px; border-radius: 50%; border: 2px solid #222; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; transition: all 0.5s ease; font-weight: bold; }
+        .lux { border-color: #ffb800; box-shadow: 0 0 30px #ffb800; color: #ffb800; }
+        .obd { border-color: #78909c; border-radius: 15px; color: #78909c; transform: rotate(45deg); }
+        .obd span { transform: rotate(-45deg); }
+        .for { border-color: #00ff7f; box-shadow: 0 0 40px #00ff7f; color: #00ff7f; }
+        .ven { border-color: #ff00ff; box-shadow: 0 0 40px #ff00ff; color: #ff00ff; }
+        .vig { border-color: #ff0000; box-shadow: 0 0 50px #ff0000; color: #ff0000; animation: shake 0.2s infinite; }
+        @keyframes shake { 0% { transform: translate(1px, 1px); } 50% { transform: translate(-1px, -1px); } 100% { transform: translate(1px, 1px); } }
+        .btn-container { display: grid; grid-template-columns: 140px 140px; gap: 8px; justify-content: center; }
+        button { padding: 15px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <div id="o" class="orb"><span>READY</span></div>
+    <div class="btn-container">
+        <button style="background:#ffb800" onclick="act('lux','GOLD','Luxor')">LUXOR</button>
+        <button style="background:#78909c; color:white" onclick="act('obd','STEEL','Obdura')">OBDURA</button>
+        <button style="background:#00ff7f" onclick="act('for','LUCK','Fortuna')">FORTUNA</button>
+        <button style="background:#ff00ff; color:white" onclick="act('ven','CHARM','Venusta')">VENUSTA</button>
+        <button style="background:#ff0000; color:white; grid-column: span 2; width: 288px;" onclick="act('vig','VITALITY','Vigor')">VIGOR</button>
+    </div>
+    <script>
+        function act(c, t, s) {
+            const o = document.getElementById('o');
+            o.className = 'orb ' + c;
+            o.querySelector('span').innerText = t;
+            const m = new SpeechSynthesisUtterance(s);
+            m.lang = 'en-US'; m.rate = 0.8;
+            window.speechSynthesis.speak(m);
+        }
+    </script>
+</body>
+</html>
